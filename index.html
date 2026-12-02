@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ECE7DD">
+<meta name="apple-mobile-web-app-title" content="Nexus Lite">
+<title>Nexus Lite</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151515'/%3E%3Cpath d='M13 49L22 15L37 43L46 12' fill='none' stroke='%23F6F4EE' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 34Q52 43 60 43Q52 43 52 52Q52 43 44 43Q52 43 52 34Z' fill='%23F6F4EE'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o mesmo Nexus, em versão de bolso
+   IDEA: vidro fosco sobre pedra quente, como o Nexus original
+   PICTURE: a lista do dia num painel de vidro, com um gato espiando
+   COLOUR and TYPE: cinza quente #9b968e, creme, preto #151515; Michroma nos títulos, Inter no texto
+   LAYOUT: uma coluna, marca escura no topo, abas de vidro embaixo, botão + preto */
+:root{--ink:#111;--ink2:#333;--gray:#6b665f;--stone:#BEB8AD;--inv:#fff;--acc:#151515;--acc-t:#fff;
+  --glass:rgba(246,244,238,.62);--glass-forte:rgba(248,246,241,.94);--glass-claro:rgba(255,255,255,.42);
+  --borda:rgba(255,255,255,.62);--borda-esc:rgba(17,17,17,.11);--linha:rgba(17,17,17,.08);
+  --btn:rgba(255,255,255,.62);--campo:rgba(255,255,255,.72);
+  --sombra:0 1px 0 rgba(255,255,255,.7) inset,0 26px 60px -30px rgba(17,17,17,.5);
+  --urg:#a3302a;--ok:#4caf6a;--eye:#f2df9a;--paper:#F6F4EE;--card:#F6F4EE;
+  --fundo:radial-gradient(1100px 700px at 10% -5%,#e4dfd5 0,transparent 62%),radial-gradient(900px 700px at 100% 10%,#bdb7ad 0,transparent 60%),radial-gradient(1200px 900px at 45% 115%,#6c6862 0,transparent 66%),#9b968e;
+  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-d:"Michroma","Inter",sans-serif}
+:root[data-mode=dark]{--ink:#ECE8E1;--ink2:#D3CEC6;--gray:#A39E96;--stone:#5a5650;--inv:#151515;--acc:#ECE8E1;--acc-t:#151515;
+  --glass:rgba(42,41,38,.66);--glass-forte:rgba(38,37,35,.96);--glass-claro:rgba(255,255,255,.06);
+  --borda:rgba(255,255,255,.08);--borda-esc:rgba(255,255,255,.15);--linha:rgba(255,255,255,.08);
+  --btn:rgba(255,255,255,.07);--campo:rgba(0,0,0,.25);--sombra:0 1px 0 rgba(255,255,255,.04) inset,0 26px 60px -30px rgba(0,0,0,.85);
+  --urg:#ff8a7d;--paper:#2a2825;--card:#2a2926;color-scheme:dark;
+  --fundo:radial-gradient(1100px 700px at 10% -5%,#3a3835 0,transparent 62%),radial-gradient(900px 700px at 100% 10%,#2b2a27 0,transparent 60%),radial-gradient(1200px 900px at 45% 115%,#0c0b0a 0,transparent 66%),#1c1b19}
+@media (prefers-color-scheme:dark){:root[data-mode=auto]{--ink:#ECE8E1;--ink2:#D3CEC6;--gray:#A39E96;--stone:#5a5650;--inv:#151515;--acc:#ECE8E1;--acc-t:#151515;
+  --glass:rgba(42,41,38,.66);--glass-forte:rgba(38,37,35,.96);--glass-claro:rgba(255,255,255,.06);
+  --borda:rgba(255,255,255,.08);--borda-esc:rgba(255,255,255,.15);--linha:rgba(255,255,255,.08);
+  --btn:rgba(255,255,255,.07);--campo:rgba(0,0,0,.25);--sombra:0 1px 0 rgba(255,255,255,.04) inset,0 26px 60px -30px rgba(0,0,0,.85);
+  --urg:#ff8a7d;--paper:#2a2825;--card:#2a2926;color-scheme:dark;
+  --fundo:radial-gradient(1100px 700px at 10% -5%,#3a3835 0,transparent 62%),radial-gradient(900px 700px at 100% 10%,#2b2a27 0,transparent 60%),radial-gradient(1200px 900px at 45% 115%,#0c0b0a 0,transparent 66%),#1c1b19}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#9b968e}
+html,body{margin:0;color:var(--ink)}
+body{font:15px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom));min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fundo)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--borda-esc);background:var(--btn);border-radius:999px;padding:9px 16px;min-height:44px;transition:background .18s,transform .12s}
+button:active{transform:scale(.97)}
+a.btn-a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--borda-esc);background:var(--btn);color:inherit;text-decoration:none}
+button.pri{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
+button.lnk{border:none;background:none;padding:6px 4px;min-height:36px;text-decoration:underline;text-decoration-color:var(--stone);text-underline-offset:3px}
+button.perigo{color:var(--urg);border-color:rgba(163,48,42,.35)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,textarea,select{width:100%;border:1px solid var(--borda-esc);border-radius:14px;padding:11px 14px;background:var(--campo);font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+textarea{resize:none}
+.glass,.card,.top .marca,.nav,.sheet{-webkit-backdrop-filter:blur(24px) saturate(1.1);backdrop-filter:blur(24px) saturate(1.1)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;max-width:640px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 12px;border-radius:18px;background:linear-gradient(160deg,#2e2e2e,#141414);color:#F6F4EE;border:none;box-shadow:var(--sombra);flex:1;max-width:max-content;margin-right:auto}
+:root[data-mode=dark] .marca{background:linear-gradient(160deg,#3a3835,#1f1e1c)}
+.marca svg{width:36px;height:28px;flex:none}
+.marca b{font-family:var(--f-d);font-weight:400;font-size:13px;letter-spacing:.14em;line-height:1.1;display:block}
+.marca small{font-size:9px;color:#9a968f;letter-spacing:.3em;text-transform:uppercase;display:block;margin-top:2px}
+.pill{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:6px 13px;min-height:44px;background:var(--glass-claro);border-color:var(--borda);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--stone);border:1.5px solid rgba(255,255,255,.8)}.dot.on{background:var(--ok)}
+.ico-b{width:46px;height:46px;padding:0;display:grid;place-items:center;background:var(--glass-claro);border-color:var(--borda);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+main{max-width:640px;margin:0 auto;padding:4px 14px 20px}
+h1{font-family:var(--f-d);font-weight:400;font-size:clamp(24px,7vw,32px);line-height:1.14;margin:10px 4px 14px;letter-spacing:-.01em}
+h2{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin:0 0 6px}
+.muted{color:var(--gray);font-size:13.5px}
+.card{background:var(--glass);border:1px solid var(--borda);border-radius:24px;padding:16px 18px;margin-bottom:14px;position:relative;box-shadow:var(--sombra)}
+.card.dark{background:linear-gradient(165deg,#2c2c2c 0%,#141414 75%);color:#f2f0ea;border-color:rgba(255,255,255,.07)}
+:root[data-mode=dark] .card.dark{background:linear-gradient(165deg,#3a3835 0%,#22211f 75%)}
+.card.dark .muted{color:#9d9993}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:linear-gradient(165deg,#2c2c2c 0%,#141414 75%);color:#f2f0ea;border-radius:22px;padding:14px;box-shadow:var(--sombra)}
+:root[data-mode=dark] .stat{background:linear-gradient(165deg,#3a3835 0%,#22211f 75%)}
+.stat.claro{background:var(--glass);color:var(--ink);border:1px solid var(--borda);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.stat b{display:block;font-family:var(--f-d);font-weight:400;font-size:30px;line-height:1.15}
+.stat span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.it{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--linha)}
+.it:last-child{border-bottom:none}
+.card.dark .it{border-color:rgba(255,255,255,.08)}
+.ck{flex:none;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;display:grid;place-items:center;font-size:13px;opacity:.85}
+.ck.on{background:var(--ink);color:var(--inv);border-color:var(--ink);opacity:1}
+.ck.urg{border-color:var(--urg);border-width:2px}
+.it-b{flex:1;cursor:pointer;padding-top:3px}
+.it-t{display:block;word-break:break-word;line-height:1.35}
+.it.feito .it-t{text-decoration:line-through;opacity:.45}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--borda-esc);border-radius:999px;padding:0 9px;margin:4px 4px 0 0;color:var(--gray)}
+.tag.u{color:var(--urg);border-color:currentColor}
+.tag.qt{display:inline-flex;align-items:center;gap:3px;color:var(--ink2)}
+.tag.qt i{width:7px;height:7px;border-radius:50%;border:1.2px solid currentColor;display:block}
+.tag.qt i.on{background:currentColor}
+.qtd{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qtd button{width:46px;padding:0;font-size:20px}
+.qtd b{font-family:var(--f-d);font-weight:400;font-size:20px;min-width:36px;text-align:center}
+.vazio{text-align:center;padding:16px 8px 8px;color:var(--gray)}
+.vazio svg{width:110px;height:80px;color:var(--ink);display:block;margin:0 auto 6px}
+.peek{position:absolute;right:20px;top:-39px;width:74px;height:46px;color:#151515;pointer-events:none}
+:root[data-mode=dark] .peek{color:#ECE8E1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:6px 15px;font-size:14px;background:var(--glass-claro);border-color:var(--borda)}
+.chip.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pasta{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:22px;padding:16px;min-height:124px;background:var(--glass);border-color:var(--borda);position:relative;overflow:hidden;box-shadow:var(--sombra);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.pasta b{font-weight:500;font-size:16px}
+.pasta svg{position:absolute;right:-6px;bottom:-4px;width:64px;height:58px;color:var(--ink)}
+.pasta.nova{border-style:dashed;border-color:var(--borda-esc);background:transparent;justify-content:center;align-items:center;color:var(--ink2);box-shadow:none}
+.add{display:flex;gap:8px;margin-bottom:12px}.add button{flex:none;width:48px;padding:0}
+.add input{border-radius:999px;background:var(--glass-claro);border-color:var(--borda)}
+.nota{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--linha);border-radius:0;padding:12px 2px;background:none;min-height:0}
+.nota b{display:block;font-weight:500}
+.nota span{display:block;color:var(--gray);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-t{font-family:var(--f-d);font-size:20px;border:none;background:transparent;padding:8px 2px}
+.ed-b{border:1px solid var(--borda);background:var(--glass);border-radius:22px;padding:16px;min-height:58vh;line-height:1.6;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--glass-claro);border:1px solid var(--borda);border-radius:999px;padding:4px;gap:2px;margin-bottom:12px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.seg button{border:none;background:none;color:var(--ink2);min-height:38px;padding:4px}
+.seg button.on{background:var(--acc);color:var(--acc-t)}
+.calnav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calnav strong{flex:1;text-align:center;font-family:var(--f-d);font-weight:400;font-size:14px;letter-spacing:.04em}
+.calnav button{width:46px;padding:0;background:var(--glass-claro);border-color:var(--borda)}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mes .h{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);text-align:center;font-weight:600;padding-bottom:2px}
+.dia{min-height:48px;padding:4px 0;border-radius:14px;border-color:transparent;background:var(--btn);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px}
+.dia.hoje{border-color:var(--acc);font-weight:700}
+.dia.sel{background:var(--acc);color:var(--acc-t)}
+.dia i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+.ano{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border-radius:18px;padding:9px;text-align:left;display:block;background:var(--glass);border-color:var(--borda);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.mini b{display:block;font-family:var(--f-d);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.mini .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;font-size:9px;text-align:center;color:var(--gray)}
+.mini .g .t{color:var(--acc-t);background:var(--acc);border-radius:50%}
+.mini .g .e{color:var(--ink);font-weight:700}
+.sem{display:block;width:100%;text-align:left;border-radius:20px;padding:11px 16px;margin-bottom:8px;background:var(--glass);border-color:var(--borda);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.sem.hoje{border-color:var(--acc)}
+.sem small{color:var(--gray);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.ev{display:block;font-size:14px;margin-top:3px}
+.nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--glass-forte);border:1px solid var(--borda);border-radius:30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;max-width:620px;margin:0 auto;box-shadow:var(--sombra),0 10px 30px -10px rgba(17,17,17,.4)}
+.nav button{border:none;background:none;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:24px;font-size:11px;min-height:54px}
+.nav button svg{width:22px;height:22px}
+.nav button.on{background:var(--acc);color:var(--acc-t)}
+.fab{position:fixed;right:max(18px,calc(50vw - 300px));bottom:calc(94px + env(safe-area-inset-bottom));z-index:29;width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-size:30px;font-weight:300;padding:0;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.4);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:var(--glass-forte);border:1px solid var(--borda);width:100%;max-width:640px;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:sobe .22s ease-out;box-shadow:var(--sombra)}
+.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--stone);margin:0 auto 12px}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}*{transition:none!important}}
+label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin:14px 0 6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 16px;border:1px solid var(--borda-esc);border-radius:16px;background:var(--campo);width:100%;text-align:left}
+.sw.on{border-color:var(--urg);color:var(--urg)}
+#toast{position:fixed;left:50%;bottom:calc(166px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--acc);color:var(--acc-t);padding:10px 18px;border-radius:999px;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center;font-size:14px}
+#toast.on{transform:translate(-50%,0);opacity:1}
+.sec{margin:6px 4px 4px;display:flex;justify-content:space-between;align-items:baseline}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grao" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4" result="ruido"/><feDisplacementMap in="SourceGraphic" in2="ruido" scale="4" xChannelSelector="R" yChannelSelector="G" result="borda"/><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" seed="11" result="pontos"/><feColorMatrix in="pontos" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 22.2" result="mascara"/><feComposite in="borda" in2="mascara" operator="in"/></filter>
+  <symbol id="c-peek" viewBox="0 0 100 62"><path d="M20 62V36Q20 14 50 14T80 36v26Z" fill="currentColor"/><path d="M23 28 25 2l19 14Zm54 0L75 2 56 16Z" fill="currentColor"/><circle cx="38" cy="38" r="6" fill="var(--eye)"/><circle cx="62" cy="38" r="6" fill="var(--eye)"/><circle cx="38" cy="39" r="2.4" fill="#111"/><circle cx="62" cy="39" r="2.4" fill="#111"/><ellipse cx="33" cy="58" rx="10" ry="6" fill="currentColor" stroke="var(--card)" stroke-width="2"/><ellipse cx="67" cy="58" rx="10" ry="6" fill="currentColor" stroke="var(--card)" stroke-width="2"/></symbol>
+  <symbol id="c-sit" viewBox="0 0 80 100"><path d="M60 92q22-4 14-30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M20 98q-4-38 20-52 24 14 20 52Z" fill="currentColor"/><circle cx="40" cy="32" r="19" fill="currentColor"/><path d="M23 24 25 3l14 13Zm34 0L55 3 41 16Z" fill="currentColor"/><circle cx="33" cy="32" r="3.6" fill="var(--eye)"/><circle cx="47" cy="32" r="3.6" fill="var(--eye)"/></symbol>
+  <symbol id="c-loaf" viewBox="0 0 110 80"><path d="M14 74q-8 0-8-14Q6 22 30 18l6-14 12 12h14l12-12 6 14q24 4 24 42 0 14-8 14Z" fill="var(--paper)" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="42" cy="40" r="3" fill="currentColor"/><circle cx="68" cy="40" r="3" fill="currentColor"/><path d="M50 47q5 4 5 0q0 4 5 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M26 46h-12M27 51l-11 3M84 46h12M83 51l11 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="c-sleep" viewBox="0 0 120 70"><ellipse cx="62" cy="48" rx="46" ry="20" fill="currentColor"/><circle cx="26" cy="44" r="17" fill="currentColor"/><path d="M12 36 12 18l12 10Zm22-4 6-15 4 17Z" fill="currentColor"/><path d="M18 45q4 3 8 0M30 45q4 3 8 0" fill="none" stroke="var(--eye)" stroke-width="2" stroke-linecap="round"/><path d="M104 54q12 2 10 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><text x="46" y="20" font-size="14" fill="currentColor" font-family="sans-serif">z</text><text x="58" y="10" font-size="10" fill="currentColor" font-family="sans-serif">z</text></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pasta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z M9 11h7M9 15h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <button class="marca" data-tab="inicio" aria-label="Nexus Lite, ir para o início">
+    <svg viewBox="0 0 130 100" aria-hidden="true"><path d="M20 82L42 20L70 72L92 16" fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" filter="url(#grao)"/><path d="M110 54Q110 74 128 74Q110 74 110 94Q110 74 92 74Q110 74 110 54Z" fill="currentColor" filter="url(#grao)"/></svg>
+    <span><b>NEXUS</b><small>Lite</small></span>
+  </button>
+  <button class="pill" id="pill" data-act="ajustes"><span class="dot" id="pdot"></span><span id="ptxt">No aparelho</span></button>
+  <button class="ico-b" data-act="ajustes" aria-label="Ajustes"><svg width="20" height="20"><use href="#i-gear"/></svg></button>
+</header>
+<main id="main"></main>
+<button class="fab" id="fab" data-act="fab" aria-label="Adicionar">+</button>
+<nav class="nav" aria-label="Abas">
+  <button data-tab="inicio"><svg><use href="#i-casa"/></svg>Início</button>
+  <button data-tab="tarefas"><svg><use href="#i-check"/></svg>Tarefas</button>
+  <button data-tab="listas"><svg><use href="#i-pasta"/></svg>Listas</button>
+  <button data-tab="notas"><svg><use href="#i-nota"/></svg>Notas</button>
+  <button data-tab="cal"><svg><use href="#i-cal"/></svg>Agenda</button>
+</nav>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const hoje = () => iso(new Date());
+const add = (s, n) => { const d = dt(s); d.setDate(d.getDate()+n); return iso(d); };
+const ws = s => { const d = dt(s); d.setDate(d.getDate() - (d.getDay()+6)%7); return iso(d); };
+const DS = ['dom','seg','ter','qua','qui','sex','sáb'];
+const MS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const fdia = s => { const d = dt(s); const w = DS[d.getDay()]; return `${w[0].toUpperCase() + w.slice(1)}, ${d.getDate()} de ${MS[d.getMonth()]}`; };
+const fcurto = s => { const d = dt(s); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`; };
+const cat = (id, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+/* ---------- Dados ---------- */
+const KEY = 'nexus-lite-v1';
+function semente() {
+  const h = hoje(), sab = add(h, (6 - dt(h).getDay() + 7) % 7 || 7), w = ws(h);
+  const T = (t, when, d, urg=false) => ({id: uid(), t, when, d, urg, done: false});
+  const merc = ['Cottage','Pão de forma','Morango','Waffle','Achocolatado','Whey','Iogurte','Uva verde','Ovo','Doce de leite','Banana','Cenoura','Tomate','Manga','Uva','Pastel'];
+  return {upd: 0, theme: 'auto', seed: true,
+    tasks: [
+      T('Registro de pedologia (2x) · terminar sábado', 'd', sab, true),
+      T('Registro sedimentar (2x) · começar 1 hoje', 'd', h),
+      T('Resumo de geomecânica · começar', 'd', h),
+      T('Separar imagens de sedimento e imprimir', 'd', h),
+      T('Lavar louça', 'd', h),
+      T('Registro de ígnea teórica (2x)', 'w', w),
+      T('Copiar hidro (1x) e olhar aula 6', 'w', w),
+      T('Separar espaço e tabela de sedimentar', 'w', w),
+      T('Organizar mala', 'w', w),
+      T('Comprar camel back e bloco milimetrado (fevereiro)', 'n', '')
+    ],
+    lists: [{id: uid(), name: 'Mercado', items: merc.map(t => ({id: uid(), t, done: false}))}],
+    notes: [], ev: []};
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || !S.tasks) S = semente();
+// Quantidade: "Registro (2x)" vira uma tarefa com 2 partes
+function migrar(x) {
+  (x.tasks || []).forEach(t => {
+    if (t.qtd) return;
+    t.qtd = 1; t.feitas = t.done ? 1 : 0;
+    const m = t.t.match(/\s*\((\d{1,2})\s*x\)/i);
+    if (m && +m[1] >= 1 && !t.pai) { t.qtd = +m[1]; t.feitas = t.done ? t.qtd : 0; t.t = t.t.replace(m[0], '').trim(); }
+  });
+  return x;
+}
+migrar(S);
+
+const V = {tab: 'inicio', filtro: 'todas', lista: null, nota: null, verFeitas: false, cal: {modo: 'mes', sel: hoje()}};
+let F = {}; // formulário aberto na folha
+
+/* ---------- Salvamento: aparelho + nuvem ---------- */
+let ref = null, gravando = false, sujo = false, tSync, nuvemOk = false;
+function guardarLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function salvar() {
+  S.upd = Date.now(); S.seed = false;
+  guardarLocal(); sujo = true;
+  clearTimeout(tSync); tSync = setTimeout(enviar, 700);
+  status();
+}
+async function enviar() {
+  if (!ref || gravando || !sujo) return;
+  gravando = true; sujo = false;
+  try { await ref.set({json: JSON.stringify(S), upd: S.upd}); nuvemOk = true; }
+  catch (e) { sujo = true; nuvemOk = false; setTimeout(enviar, 5000); }
+  gravando = false; status();
+  if (sujo) setTimeout(enviar, 800);
+}
+function status() {
+  const on = ref && nuvemOk && navigator.onLine && !sujo;
+  $('#pdot').className = 'dot' + (on ? ' on' : '');
+  $('#ptxt').textContent = !ref ? 'No aparelho' : !navigator.onLine ? 'Sem internet' : sujo || gravando ? 'Salvando…' : 'Na nuvem';
+}
+addEventListener('online', () => { status(); enviar(); });
+addEventListener('offline', status);
+(async () => {
+  try {
+    if (!window.claude || !claude.use) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const id = user && await user.id();
+    if (!db || !id) return;
+    ref = db.doc('data/users/' + id + '/app');
+    status();
+    ref.onSnapshot(snap => {
+      nuvemOk = !snap.metadata.fromCache;
+      if (snap.exists) {
+        const r = snap.data();
+        if (r && r.upd > (S.upd || 0)) {
+          try { S = migrar(JSON.parse(r.json)); guardarLocal(); } catch (e) {}
+          const a = document.activeElement;
+          if (!(a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT'))) render();
+        } else if (r && r.upd < S.upd) { sujo = true; enviar(); }
+      } else if (S.upd) { sujo = true; enviar(); }
+      status();
+    }, () => { nuvemOk = false; status(); });
+  } catch (e) { /* segue só no aparelho */ }
+})();
+
+/* ---------- Tarefas ---------- */
+function grupo(t) {
+  const h = hoje(), w0 = ws(h), w1 = add(w0, 7), w2 = add(w0, 14);
+  if (t.when === 'n') return 'n';
+  if (t.when === 'w') return t.d <= w0 ? 'w' : t.d === w1 ? 'nw' : 'l';
+  if (t.d <= h) return 'h';
+  if (t.d === add(h, 1)) return 'a';
+  return t.d < w1 ? 'w' : t.d < w2 ? 'nw' : 'l';
+}
+const GRUPOS = [['h','Hoje'],['a','Amanhã'],['w','Esta semana'],['nw','Semana que vem'],['l','Mais pra frente'],['n','Sem data']];
+const ordem = (a, b) => (b.urg - a.urg) || (a.d || '').localeCompare(b.d || '');
+function linhaT(t) {
+  const h = hoje();
+  const atras = !t.done && t.when === 'd' && t.d < h;
+  const info = [];
+  if (t.pai) info.push(`<span class="tag">parte ${esc(t.parte)}</span>`);
+  else if ((t.qtd || 1) > 1) info.push(t.done ? `<span class="tag">parte ${t.qtd}/${t.qtd}</span>`
+    : `<span class="tag qt">${'<i class="on"></i>'.repeat(Math.min(t.feitas, 12))}${'<i></i>'.repeat(Math.max(0, Math.min(t.qtd, 12) - Math.min(t.feitas, 12)))} falta${t.qtd - t.feitas > 1 ? 'm' : ''} ${t.qtd - t.feitas} de ${t.qtd}</span>`);
+  if (t.urg && !t.done) info.push('<span class="tag u">urgente</span>');
+  if (t.when === 'd' && t.d !== h) info.push(`<span class="tag">${atras ? 'atrasada · ' : ''}${esc(fcurto(t.d))}</span>`);
+  return `<div class="it ${t.done ? 'feito' : ''}">
+    <button class="ck ${t.done ? 'on' : ''} ${t.urg && !t.done ? 'urg' : ''}" data-act="tk" data-id="${t.id}" aria-label="Concluir">${t.done ? '✓' : ''}</button>
+    <div class="it-b" data-act="edT" data-id="${t.id}"><span class="it-t">${esc(t.t)}</span>${info.join('')}</div></div>`;
+}
+function vazio(id, txt) { return `<div class="vazio">${cat(id)}${txt}</div>`; }
+
+function vTarefas() {
+  const ab = S.tasks.filter(t => !t.done && (V.filtro !== 'urg' || t.urg));
+  const feitas = S.tasks.filter(t => t.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  const blocos = GRUPOS.map(([k, n]) => {
+    const l = ab.filter(t => grupo(t) === k).sort(ordem);
+    return l.length ? `<div class="card"><h2>${n} <span class="muted">${l.length}</span></h2>${l.map(linhaT).join('')}</div>` : '';
+  }).join('');
+  return `<h1>Tarefas</h1>
+  <div class="chips">
+    <button class="chip ${V.filtro === 'todas' ? 'on' : ''}" data-act="filtro" data-v="todas">Todas</button>
+    <button class="chip ${V.filtro === 'urg' ? 'on' : ''}" data-act="filtro" data-v="urg">Urgentes</button>
+  </div>
+  ${blocos || `<div class="card">${vazio('c-sleep', V.filtro === 'urg' ? 'Nada urgente. Pode respirar.' : 'Tudo feito! Toque no + para anotar algo.')}</div>`}
+  ${feitas.length ? `<div class="sec"><button class="lnk" data-act="verFeitas">${V.verFeitas ? 'Esconder' : 'Ver'} feitas (${feitas.length})</button>
+    <button class="lnk" data-act="limparFeitas">Apagar feitas</button></div>
+    ${V.verFeitas ? `<div class="card">${feitas.map(linhaT).join('')}</div>` : ''}` : ''}`;
+}
+
+/* ---------- Agenda: itens do dia ---------- */
+function doDia(d) {
+  const ev = S.ev.filter(e => e.d === d).sort((a, b) => (a.h || '99').localeCompare(b.h || '99'))
+    .map(e => ({k: 'e', id: e.id, t: e.t, h: e.h}));
+  const tk = S.tasks.filter(t => !t.done && t.when === 'd' && t.d === d).map(t => ({k: 't', id: t.id, t: t.t + ((t.qtd || 1) > 1 ? ` (${t.feitas || 0}/${t.qtd})` : ''), urg: t.urg}));
+  return [...ev, ...tk];
+}
+function linhaAg(x) {
+  return x.k === 'e'
+    ? `<div class="it"><span class="ck" style="border-style:dashed" aria-hidden="true"></span><div class="it-b" data-act="edE" data-id="${x.id}"><span class="it-t">${x.h ? `<b>${esc(x.h)}</b> · ` : ''}${esc(x.t)}</span><span class="tag">evento</span></div></div>`
+    : linhaT(S.tasks.find(t => t.id === x.id));
+}
+
+/* ---------- Início ---------- */
+function vInicio() {
+  const h = hoje(), hr = new Date().getHours();
+  const oi = hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite';
+  const ab = S.tasks.filter(t => !t.done);
+  const deHoje = ab.filter(t => grupo(t) === 'h').sort(ordem);
+  const urg = ab.filter(t => t.urg && grupo(t) !== 'h').sort(ordem);
+  const semana = ab.filter(t => ['a','w'].includes(grupo(t))).length;
+  const dias = [];
+  for (let i = 1; i < 7; i++) { const d = add(h, i); const its = doDia(d); if (its.length) dias.push([d, its]); }
+  const evHoje = S.ev.filter(e => e.d === h).sort((a, b) => (a.h || '99').localeCompare(b.h || '99'));
+  return `<h1>${oi}</h1>
+  <p class="muted" style="margin:-8px 0 14px">${fdia(h)}</p>
+  <div class="stats">
+    <div class="stat"><b>${deHoje.length}</b><span>para hoje</span></div>
+    <div class="stat claro"><b>${ab.filter(t => t.urg).length}</b><span>urgentes</span></div>
+    <div class="stat"><b>${semana}</b><span>na semana</span></div>
+  </div>
+  <div class="card" style="margin-top:44px">${cat('c-peek', 'peek')}
+    <h2>Hoje</h2>
+    ${evHoje.map(e => linhaAg({k: 'e', id: e.id, t: e.t, h: e.h})).join('')}
+    ${deHoje.length ? deHoje.map(linhaT).join('') : (evHoje.length ? '' : vazio('c-loaf', 'Dia livre por aqui.'))}
+  </div>
+  ${urg.length ? `<div class="card"><h2 style="color:var(--urg)">Urgentes para depois</h2>${urg.map(linhaT).join('')}</div>` : ''}
+  <div class="card dark"><div class="sec"><h2>Sua semana</h2><button class="lnk" style="color:inherit" data-tab="cal">Agenda</button></div>
+    ${dias.length ? dias.map(([d, its]) => `<div style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+      <small class="muted">${fdia(d)}</small>
+      ${its.map(x => `<span class="ev">${x.k === 'e' && x.h ? esc(x.h) + ' · ' : ''}${esc(x.t)}${x.urg ? ' <span style="color:#ff9b8f">· urgente</span>' : ''}</span>`).join('')}</div>`).join('')
+      : '<p class="muted" style="margin:6px 0">Nada marcado nos próximos dias.</p>'}
+    ${semana ? `<p class="muted" style="margin:10px 0 0">${semana} tarefa(s) para esta semana sem dia certo — veja em Tarefas.</p>` : ''}
+  </div>
+  ${S.seed ? '<p class="muted" style="text-align:center">Já deixei as tarefas e a lista de mercado das suas notas para você começar.</p>' : ''}`;
+}
+
+/* ---------- Listas ---------- */
+function vListas() {
+  const L = S.lists.find(l => l.id === V.lista);
+  if (L) {
+    const ab = L.items.filter(i => !i.done), ok = L.items.filter(i => i.done);
+    const li = i => `<div class="it ${i.done ? 'feito' : ''}"><button class="ck ${i.done ? 'on' : ''}" data-act="ti" data-id="${i.id}" aria-label="Marcar">${i.done ? '✓' : ''}</button>
+      <div class="it-b" data-act="ti" data-id="${i.id}"><span class="it-t">${esc(i.t)}</span></div>
+      <button class="lnk" data-act="delI" data-id="${i.id}" aria-label="Apagar item" style="color:var(--gray);text-decoration:none">✕</button></div>`;
+    return `<div class="sec"><button class="lnk" data-act="voltarL">‹ Listas</button><button class="lnk" data-act="edL" data-id="${L.id}">Renomear</button></div>
+    <h1>${esc(L.name)}</h1>
+    <form class="add" data-form="item"><input id="novoI" placeholder="Adicionar item…" autocomplete="off" enterkeyhint="done"><button class="pri" type="submit">+</button></form>
+    <div class="card">${ab.length ? ab.map(li).join('') : vazio('c-sit', ok.length ? 'Pegou tudo!' : 'Lista vazia. Escreva acima.')}</div>
+    ${ok.length ? `<div class="sec"><h2>No carrinho · ${ok.length}</h2><span><button class="lnk" data-act="desmarcar">Desmarcar tudo</button> <button class="lnk" data-act="limparL">Apagar</button></span></div>
+      <div class="card">${ok.map(li).join('')}</div>` : ''}`;
+  }
+  return `<h1>Listas</h1>
+  <div class="grid2">
+    ${S.lists.map(l => { const n = l.items.filter(i => !i.done).length;
+      return `<button class="pasta" data-act="abrirL" data-id="${l.id}"><b>${esc(l.name)}</b><span class="muted">${n} pendente${n === 1 ? '' : 's'}</span>${cat(['c-sit','c-loaf','c-sleep','c-peek'][S.lists.indexOf(l) % 4])}</button>`; }).join('')}
+    <button class="pasta nova" data-act="novaL">+ Nova lista</button>
+  </div>`;
+}
+
+/* ---------- Notas ---------- */
+function vNotas() {
+  const N = S.notes.find(n => n.id === V.nota);
+  if (N) return `<div class="sec"><button class="lnk" data-act="voltarN">‹ Notas</button><button class="lnk" data-act="delN" data-id="${N.id}" style="color:var(--urg)">Apagar</button></div>
+    <input class="ed-t" id="nt" data-in="nt" placeholder="Título" value="${esc(N.title)}">
+    <textarea class="ed-b" id="nb" data-in="nb" placeholder="Escreva aqui…">${esc(N.body)}</textarea>`;
+  const ns = [...S.notes].sort((a, b) => b.upd - a.upd);
+  return `<h1>Notas</h1>
+  <div class="card">${ns.length ? ns.map(n => `<button class="nota" data-act="abrirN" data-id="${n.id}"><b>${esc(n.title || 'Sem título')}</b><span>${esc(fcurto(iso(new Date(n.upd))))} · ${esc((n.body || '').split('\n')[0] || 'Vazia')}</span></button>`).join('')
+    : vazio('c-loaf', 'Nenhuma nota ainda. Toque no +.')}</div>`;
+}
+
+/* ---------- Agenda ---------- */
+function vCal() {
+  const c = V.cal, h = hoje(), d0 = dt(c.sel);
+  const modos = [['dia','Dia'],['semana','Semana'],['mes','Mês'],['ano','Ano']];
+  const titulo = c.modo === 'dia' ? fdia(c.sel) : c.modo === 'semana' ? `Semana de ${fcurto(ws(c.sel))}`
+    : c.modo === 'mes' ? `${MS[d0.getMonth()]} ${d0.getFullYear()}` : String(d0.getFullYear());
+  let corpo = '';
+  const listaDia = d => { const its = doDia(d); return `<div class="card"><div class="sec"><h2>${fdia(d)}</h2><button class="lnk" data-act="novoE" data-d="${d}">+ Evento</button></div>${its.length ? its.map(linhaAg).join('') : vazio('c-sleep', 'Nada neste dia.')}</div>`; };
+  if (c.modo === 'dia') corpo = listaDia(c.sel);
+  else if (c.modo === 'semana') {
+    const i0 = ws(c.sel);
+    corpo = Array.from({length: 7}, (_, i) => add(i0, i)).map(d => { const its = doDia(d);
+      return `<button class="sem ${d === h ? 'hoje' : ''}" data-act="irDia" data-d="${d}"><small>${fdia(d)}</small>${its.length ? its.map(x => `<span class="ev">${x.k === 'e' && x.h ? esc(x.h) + ' · ' : ''}${esc(x.t)}</span>`).join('') : '<span class="ev muted">—</span>'}</button>`; }).join('');
+  } else if (c.modo === 'mes') {
+    const y = d0.getFullYear(), m = d0.getMonth(), off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m+1, 0).getDate();
+    let g = ['seg','ter','qua','qui','sex','sáb','dom'].map(x => `<div class="h">${x}</div>`).join('') + '<div></div>'.repeat(off);
+    for (let i = 1; i <= n; i++) { const d = `${y}-${pad(m+1)}-${pad(i)}`, k = doDia(d).length;
+      g += `<button class="dia ${d === h ? 'hoje' : ''} ${d === c.sel ? 'sel' : ''}" data-act="selDia" data-d="${d}" aria-label="${i}, ${k} itens">${i}${k ? '<i></i>' : ''}</button>`; }
+    corpo = `<div class="card"><div class="mes">${g}</div></div>${listaDia(c.sel)}`;
+  } else {
+    const y = d0.getFullYear();
+    corpo = `<div class="ano">${MS.map((nm, m) => { const off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m+1, 0).getDate();
+      let g = '<span></span>'.repeat(off);
+      for (let i = 1; i <= n; i++) { const d = `${y}-${pad(m+1)}-${pad(i)}`; g += `<span class="${d === h ? 't' : doDia(d).length ? 'e' : ''}">${i}</span>`; }
+      return `<button class="mini" data-act="irMes" data-d="${y}-${pad(m+1)}-01"><b>${nm.slice(0,3)}</b><div class="g">${g}</div></button>`; }).join('')}</div>`;
+  }
+  return `<h1>Agenda</h1>
+  <div class="seg">${modos.map(([k, n]) => `<button class="${c.modo === k ? 'on' : ''}" data-act="modo" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="calnav"><button data-act="calNav" data-v="-1" aria-label="Anterior">‹</button><strong>${titulo}</strong><button data-act="calNav" data-v="1" aria-label="Próximo">›</button></div>
+  ${c.sel !== h ? '<div style="text-align:center;margin:-4px 0 8px"><button class="lnk" data-act="calHoje">Voltar para hoje</button></div>' : ''}
+  ${corpo}`;
+}
+
+/* ---------- Integração: Google Agenda e Calendário do iPhone ---------- */
+const sem = s => s.replace(/-/g, '');
+function fimHora(d, h) { const [H, M] = h.split(':').map(Number); const x = dt(d); x.setHours(H + 1, M); return `${iso(x)}T${pad(x.getHours())}${pad(x.getMinutes())}00`; }
+function linkGoogle(e) {
+  const dates = e.h ? `${sem(e.d)}T${e.h.replace(':', '')}00/${sem(fimHora(e.d, e.h))}` : `${sem(e.d)}/${sem(add(e.d, 1))}`;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.t) + '&dates=' + dates + '&ctz=America/Sao_Paulo';
+}
+const icsTxt = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+function gerarICS(evs) {
+  const agora = new Date(), st = `${sem(iso(agora))}T${pad(agora.getHours())}${pad(agora.getMinutes())}00`;
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nexus Lite//PT-BR','CALSCALE:GREGORIAN'];
+  evs.forEach(e => {
+    L.push('BEGIN:VEVENT', 'UID:' + (e.uid || e.id + '@nexus-lite'), 'DTSTAMP:' + st, 'SUMMARY:' + icsTxt(e.t));
+    if (e.h) L.push(`DTSTART:${sem(e.d)}T${e.h.replace(':', '')}00`, 'DTEND:' + sem(fimHora(e.d, e.h)));
+    else L.push('DTSTART;VALUE=DATE:' + sem(e.d), 'DTEND;VALUE=DATE:' + sem(add(e.d, 1)));
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n');
+}
+let dl = null;
+(async () => { try { if (window.claude && claude.use) dl = await claude.use('downloads'); } catch (e) {} })();
+// Salva um arquivo: dentro do Claude usa o download do Claude; fora dele, o menu de compartilhar do iPhone
+function salvarArquivo(nome, texto, tipo, compartilhar) {
+  if (dl) return dl.save({filename: nome, data: texto});
+  const file = new File([texto], nome, {type: tipo});
+  if (compartilhar && navigator.canShare && navigator.canShare({files: [file]})) return navigator.share({files: [file], title: nome});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  return Promise.resolve();
+}
+function baixarICS(evs, nome) {
+  salvarArquivo(nome, gerarICS(evs), 'text/calendar', false)
+    .then(() => toast('Abra o arquivo para adicionar ao calendário'), () => toast('Download cancelado'));
+}
+function lerICS(txt) {
+  const linhas = txt.replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+  const out = []; let cur = null;
+  for (const l of linhas) {
+    if (l === 'BEGIN:VEVENT') cur = {};
+    else if (l === 'END:VEVENT') { if (cur && cur.t && cur.d) out.push(cur); cur = null; }
+    else if (cur) {
+      const i = l.indexOf(':'); if (i < 0) continue;
+      const k = l.slice(0, i).split(';')[0], v = l.slice(i + 1);
+      if (k === 'SUMMARY') cur.t = v.replace(/\\n/g, ' ').replace(/\\([,;\\])/g, '$1').slice(0, 200);
+      else if (k === 'UID') cur.uid = v.slice(0, 200);
+      else if (k === 'DTSTART') {
+        const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z?))?/);
+        if (!m) continue;
+        if (!m[4]) { cur.d = `${m[1]}-${m[2]}-${m[3]}`; cur.h = ''; }
+        else {
+          const x = m[7] ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) : new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
+          cur.d = iso(x); cur.h = `${pad(x.getHours())}:${pad(x.getMinutes())}`;
+        }
+      }
+    }
+  }
+  return out;
+}
+function importarICS(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    const evs = lerICS(String(r.result));
+    let n = 0;
+    evs.forEach(e => {
+      const ja = S.ev.find(x => (e.uid && x.uid === e.uid) || (x.t === e.t && x.d === e.d && (x.h || '') === e.h));
+      if (ja) Object.assign(ja, {t: e.t, d: e.d, h: e.h});
+      else { S.ev.push({id: uid(), uid: e.uid || '', t: e.t, d: e.d, h: e.h}); n++; }
+    });
+    salvar(); fechar(); render();
+    toast(evs.length ? `${n} evento(s) novo(s) importado(s)` : 'Não achei eventos nesse arquivo');
+  };
+  r.readAsText(file);
+}
+
+/* ---------- Folhas (janelas de baixo) ---------- */
+function abrir(html) { $('#sheet').innerHTML = html; $('#ov').hidden = false; const f = $('#sheet input:not([type=date]):not([type=time]),#sheet textarea'); if (f) setTimeout(() => f.focus(), 60); }
+function fechar() { $('#ov').hidden = true; $('#sheet').innerHTML = ''; }
+function folhaT(id) {
+  const t = S.tasks.find(x => x.id === id);
+  const h = hoje();
+  F = t ? {id, t: t.t, urg: t.urg, when: t.when, d: t.d, qtd: t.qtd || 1, pai: t.pai} : {t: '', urg: false, when: 'd', d: h, qtd: 1};
+  if (!t && V.tab === 'cal') F.d = V.cal.sel;
+  desenharT();
+}
+function opcaoAtual() {
+  const h = hoje(), w0 = ws(h);
+  if (F.when === 'n') return 'n';
+  if (F.when === 'w') return F.d === add(w0, 7) ? 'nw' : 'w';
+  return F.d === h ? 'h' : F.d === add(h, 1) ? 'a' : 'x';
+}
+function desenharT() {
+  const op = opcaoAtual();
+  const ch = [['h','Hoje'],['a','Amanhã'],['w','Esta semana'],['nw','Semana que vem'],['n','Sem data']];
+  abrir(`<form data-form="tarefa">
+    <h2>${F.id ? 'Editar tarefa' : 'Nova tarefa'}</h2>
+    <input id="ft" value="${esc(F.t)}" placeholder="O que precisa fazer?" autocomplete="off" enterkeyhint="done" data-in="ft">
+    <label>Quando</label>
+    <div class="chips">${ch.map(([k, n]) => `<button type="button" class="chip ${op === k ? 'on' : ''}" data-act="quando" data-v="${k}">${n}</button>`).join('')}</div>
+    <label for="fd">Ou escolha um dia (opcional)</label>
+    <input type="date" id="fd" data-in="fd" value="${F.when === 'd' && op === 'x' ? F.d : ''}">
+    ${F.pai ? '' : `<label>Quantas vezes</label>
+    <div class="qtd"><button type="button" data-act="qtd" data-v="-1" aria-label="Menos">−</button><b>${F.qtd}</b><button type="button" data-act="qtd" data-v="1" aria-label="Mais">+</button>
+      <span class="muted">${F.qtd > 1 ? 'você marca uma de cada vez' : 'uma vez só'}</span></div>`}
+    <button type="button" class="sw ${F.urg ? 'on' : ''}" data-act="urg"><span>Urgente</span><b>${F.urg ? 'Sim' : 'Não'}</b></button>
+    <div class="row" style="margin-top:16px;justify-content:space-between">
+      ${F.id ? `<button type="button" class="perigo" data-act="delT">Apagar</button>` : '<span></span>'}
+      <span class="row"><button type="button" data-act="fechar">Cancelar</button><button class="pri" type="submit">Salvar</button></span>
+    </div></form>`);
+}
+function folhaE(id, d) {
+  const e = S.ev.find(x => x.id === id);
+  F = e ? {...e} : {t: '', d: d || V.cal.sel || hoje(), h: ''};
+  abrir(`<form data-form="evento"><h2>${e ? 'Editar evento' : 'Novo evento'}</h2>
+    <input id="et" value="${esc(F.t)}" placeholder="Ex.: Prova de pedologia" autocomplete="off" required>
+    <div class="grid2"><div><label for="ed">Dia</label><input type="date" id="ed" value="${F.d}" required></div>
+    <div><label for="eh">Hora (opcional)</label><input type="time" id="eh" value="${esc(F.h)}"></div></div>
+    ${e ? `<label>Mandar para outro calendário</label>
+    <div class="row"><a class="btn-a" href="${esc(linkGoogle(e))}" target="_blank" rel="noopener">Google Agenda</a><button type="button" data-act="icsUm">iPhone (.ics)</button></div>` : ''}
+    <div class="row" style="margin-top:16px;justify-content:space-between">
+      ${e ? `<button type="button" class="perigo" data-act="delE">Apagar</button>` : '<span></span>'}
+      <span class="row"><button type="button" data-act="fechar">Cancelar</button><button class="pri" type="submit">Salvar</button></span>
+    </div></form>`);
+}
+function folhaL(id) {
+  const l = S.lists.find(x => x.id === id);
+  F = {id};
+  abrir(`<form data-form="lista"><h2>${l ? 'Renomear lista' : 'Nova lista'}</h2>
+    <input id="ln" value="${esc(l ? l.name : '')}" placeholder="Ex.: Farmácia, Viagem, Livros" autocomplete="off" required>
+    <div class="row" style="margin-top:16px;justify-content:space-between">
+      ${l ? `<button type="button" class="perigo" data-act="delL">Apagar lista</button>` : '<span></span>'}
+      <span class="row"><button type="button" data-act="fechar">Cancelar</button><button class="pri" type="submit">Salvar</button></span>
+    </div></form>`);
+}
+function confirmar(msg, fn) {
+  F = {fn};
+  abrir(`<h2>Tem certeza?</h2><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button data-act="fechar">Cancelar</button><button class="pri perigo" data-act="sim" style="background:var(--urg);color:#fff">Apagar</button></div>`);
+}
+function folhaAjustes() {
+  const tm = [['auto','Automático'],['light','Claro'],['dark','Noturno']];
+  abrir(`<h2>Ajustes</h2>
+    <label>Tema</label>
+    <div class="chips">${tm.map(([k, n]) => `<button class="chip ${S.theme === k ? 'on' : ''}" data-act="tema" data-v="${k}">${n}</button>`).join('')}</div>
+    <label>Onde seus dados ficam</label>
+    <p style="margin:0 0 6px">${ref ? 'Tudo é guardado no seu celular e copiado para a nuvem da sua conta Claude sozinho. Abrindo em outro aparelho, aparece igual.' : 'Tudo fica guardado neste celular, mesmo sem internet. Para ter uma cópia na nuvem, use "Salvar no iCloud" abaixo.'}</p>
+    <p class="muted" style="margin:0">Sem internet você continua usando; quando a conexão volta, ele envia o que mudou.</p>
+    <label>Google Agenda e Calendário do iPhone</label>
+    <p class="muted" style="margin:0 0 8px">Mandar: baixe o arquivo da agenda e abra no iPhone (Calendário) ou importe em calendar.google.com. Trazer: exporte do Google como .ics e escolha o arquivo aqui.</p>
+    <div class="row"><button data-act="icsTudo">Exportar agenda (.ics)</button><button data-act="icsIn">Importar .ics</button></div>
+    <input type="file" id="icsFile" accept=".ics,text/calendar" hidden data-in="icsFile">
+    <label>iCloud Drive</label>
+    <p class="muted" style="margin:0 0 8px">Salva um arquivo com tudo (tarefas, listas, notas e agenda) no seu iCloud Drive. Para puxar em outro aparelho, toque em "Carregar do iCloud" e escolha o arquivo.</p>
+    <div class="row"><button class="pri" data-act="icloudSalvar">Salvar no iCloud</button><button data-act="icloudCarregar">Carregar do iCloud</button></div>
+    <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+    <label>Atalho do iPhone (1 toque)</label>
+    <p class="muted" style="margin:0 0 8px">Copia os dados e abre o atalho <b>SalvarNexus</b>, que grava o arquivo sempre na mesma pasta do iCloud Drive, por cima do anterior.</p>
+    <div class="row"><button data-act="atalho">Sincronizar com Atalho</button><button class="lnk" data-act="comoAtalho">Como criar o atalho</button></div>
+    <div id="atalhoInfo"></div>
+    <label>Cópia por texto</label>
+    <div class="row"><button data-act="copiar">Copiar backup</button><button data-act="importar">Colar backup</button></div>
+    <div id="imp"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="pri" data-act="fechar">Pronto</button></div>`);
+}
+
+/* ---------- Ações ---------- */
+let tT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2200); }
+const L = () => S.lists.find(l => l.id === V.lista);
+function acao(a, d) {
+  switch (a) {
+    case 'tk': {
+      const t = S.tasks.find(x => x.id === d.id); if (!t) return;
+      const q = t.qtd || 1;
+      if (t.pai) {                       // desfazer uma parte já concluída
+        const p = S.tasks.find(x => x.id === t.pai);
+        if (p) { S.tasks = S.tasks.filter(x => x !== t); p.feitas = Math.max(0, (p.feitas || 0) - 1); p.done = false; }
+        else { delete t.pai; t.done = false; t.feitas = 0; }
+        toast('Parte voltou para a lista');
+      } else if (q > 1 && !t.done) {     // concluir só 1 parte
+        t.feitas = (t.feitas || 0) + 1;
+        if (t.feitas >= q) { t.done = true; t.doneAt = Date.now(); toast(`Terminou as ${q}!`); }
+        else {
+          S.tasks.push({id: uid(), pai: t.id, parte: `${t.feitas}/${q}`, t: t.t, when: t.when, d: t.d, urg: t.urg, qtd: 1, feitas: 1, done: true, doneAt: Date.now()});
+          toast(`1 feita · falta${q - t.feitas > 1 ? 'm' : ''} ${q - t.feitas}`);
+        }
+      } else if (q > 1 && t.done) {      // reabrir a última parte
+        t.done = false; t.feitas = q - 1;
+      } else { t.done = !t.done; t.feitas = t.done ? 1 : 0; t.doneAt = Date.now(); if (t.done) toast('Feito!'); }
+      salvar(); break;
+    }
+    case 'qtd': F.t = $('#ft').value; F.qtd = Math.max(1, Math.min(99, F.qtd + Number(d.v))); desenharT(); return;
+    case 'edT': folhaT(d.id); return;
+    case 'filtro': V.filtro = d.v; break;
+    case 'verFeitas': V.verFeitas = !V.verFeitas; break;
+    case 'limparFeitas': confirmar('Apagar todas as tarefas feitas?', () => { S.tasks = S.tasks.filter(t => !t.done); salvar(); }); return;
+    case 'quando': {
+      const h = hoje(), w0 = ws(h);
+      F.t = $('#ft').value;
+      ({h: () => { F.when = 'd'; F.d = h; }, a: () => { F.when = 'd'; F.d = add(h, 1); }, w: () => { F.when = 'w'; F.d = w0; },
+        nw: () => { F.when = 'w'; F.d = add(w0, 7); }, n: () => { F.when = 'n'; F.d = ''; }})[d.v]();
+      desenharT(); return;
+    }
+    case 'urg': F.t = $('#ft').value; F.urg = !F.urg; desenharT(); return;
+    case 'delT': confirmar('Apagar esta tarefa?', () => { S.tasks = S.tasks.filter(t => t.id !== F.id); salvar(); }); return;
+    case 'abrirL': V.lista = d.id; break;
+    case 'voltarL': V.lista = null; break;
+    case 'novaL': folhaL(null); return;
+    case 'edL': folhaL(d.id); return;
+    case 'delL': { const id = F.id; confirmar('Apagar esta lista e todos os itens?', () => { S.lists = S.lists.filter(l => l.id !== id); V.lista = null; salvar(); }); return; }
+    case 'ti': { const i = L() && L().items.find(x => x.id === d.id); if (i) { i.done = !i.done; salvar(); } break; }
+    case 'delI': { const l = L(); if (l) { l.items = l.items.filter(x => x.id !== d.id); salvar(); } break; }
+    case 'desmarcar': L().items.forEach(i => i.done = false); salvar(); toast('Lista pronta para usar de novo'); break;
+    case 'limparL': confirmar('Apagar os itens marcados?', () => { const l = L(); l.items = l.items.filter(i => !i.done); salvar(); }); return;
+    case 'abrirN': V.nota = d.id; break;
+    case 'voltarN': { const n = S.notes.find(x => x.id === V.nota); if (n && !n.title && !n.body) S.notes = S.notes.filter(x => x !== n); V.nota = null; salvar(); break; }
+    case 'delN': confirmar('Apagar esta nota?', () => { S.notes = S.notes.filter(n => n.id !== d.id); V.nota = null; salvar(); }); return;
+    case 'modo': V.cal.modo = d.v; break;
+    case 'calNav': {
+      const c = V.cal, n = Number(d.v), x = dt(c.sel);
+      if (c.modo === 'dia') c.sel = add(c.sel, n);
+      else if (c.modo === 'semana') c.sel = add(c.sel, 7 * n);
+      else if (c.modo === 'mes') c.sel = iso(new Date(x.getFullYear(), x.getMonth() + n, 1));
+      else c.sel = iso(new Date(x.getFullYear() + n, x.getMonth(), 1));
+      break;
+    }
+    case 'calHoje': V.cal.sel = hoje(); break;
+    case 'selDia': V.cal.sel = d.d; break;
+    case 'irDia': V.cal.sel = d.d; V.cal.modo = 'dia'; break;
+    case 'irMes': V.cal.sel = d.d; V.cal.modo = 'mes'; break;
+    case 'novoE': folhaE(null, d.d); return;
+    case 'edE': folhaE(d.id); return;
+    case 'delE': confirmar('Apagar este evento?', () => { S.ev = S.ev.filter(e => e.id !== F.id); salvar(); }); return;
+    case 'ajustes': folhaAjustes(); return;
+    case 'icsUm': { const e = S.ev.find(x => x.id === F.id); if (e) baixarICS([e], 'evento.ics'); return; }
+    case 'icsTudo': {
+      const h = hoje();
+      const evs = [...S.ev, ...S.tasks.filter(t => !t.done && t.when === 'd' && t.d >= h).map(t => ({id: t.id, t: t.t, d: t.d, h: ''}))];
+      if (!evs.length) { toast('A agenda está vazia'); return; }
+      baixarICS(evs, 'nexus-lite-agenda.ics'); return;
+    }
+    case 'icsIn': $('#icsFile').click(); return;
+    case 'icloudSalvar': {
+      salvarArquivo('nexus-lite-backup.json', JSON.stringify(S), 'application/json', true)
+        .then(() => toast('Salvo! Confira em Arquivos → iCloud Drive'), () => toast('Salvamento cancelado'));
+      return;
+    }
+    case 'icloudCarregar': $('#jsonFile').click(); return;
+    case 'atalho': {
+      const dados = JSON.stringify(S);
+      navigator.clipboard.writeText(dados).then(() => {
+        $('#atalhoInfo').innerHTML = '<p class="muted" style="margin:8px 0">Dados copiados. Agora toque para rodar o atalho:</p><a class="btn-a" href="shortcuts://run-shortcut?name=SalvarNexus">Abrir atalho SalvarNexus</a>';
+      }, () => toast('Não consegui copiar os dados'));
+      return;
+    }
+    case 'comoAtalho':
+      $('#atalhoInfo').innerHTML = `<ol style="margin:10px 0 0;padding-left:20px;line-height:1.6">
+        <li>Abra o app <b>Atalhos</b> e toque em <b>+</b>.</li>
+        <li>Dê o nome <b>SalvarNexus</b> (exatamente assim).</li>
+        <li>Adicione a ação <b>Obter Área de Transferência</b>.</li>
+        <li>Adicione <b>Salvar Arquivo</b>: desligue "Perguntar Onde Salvar", escolha a pasta no iCloud Drive e ligue <b>Substituir se o arquivo existir</b>.</li>
+        <li>Em "Salvar Arquivo", toque no nome e escreva <b>nexus-lite-backup.json</b>.</li></ol>`;
+      return;
+    case 'tema': S.theme = d.v; aplicarTema(); salvar(); folhaAjustes(); return;
+    case 'copiar': navigator.clipboard.writeText(JSON.stringify(S)).then(() => toast('Backup copiado. Cole em uma nota do iCloud.'), () => toast('Não consegui copiar')); return;
+    case 'importar': $('#imp').innerHTML = '<label for="impt">Cole aqui o backup</label><textarea id="impt" rows="4"></textarea><button class="pri" style="margin-top:8px" data-act="impOk">Restaurar</button>'; return;
+    case 'impOk': try { const n = JSON.parse($('#impt').value); if (!n || !Array.isArray(n.tasks) || !Array.isArray(n.lists)) throw 0; n.notes = n.notes || []; n.ev = n.ev || []; S = migrar(n); aplicarTema(); salvar(); fechar(); toast('Backup restaurado'); render(); } catch (e) { toast('Esse texto não é um backup válido'); } return;
+    case 'sim': { const fn = F.fn; fechar(); fn(); render(); return; }
+    case 'fechar': fechar(); return;
+    case 'fab': {
+      if (V.tab === 'listas') { if (V.lista) { const x = $('#novoI'); if (x) x.focus(); } else folhaL(null); return; }
+      if (V.tab === 'notas') { const n = {id: uid(), title: '', body: '', upd: Date.now()}; S.notes.push(n); V.nota = n.id; render(); setTimeout(() => { const x = $('#nt'); if (x) x.focus(); }, 50); return; }
+      if (V.tab === 'cal') { folhaE(null, V.cal.sel); return; }
+      folhaT(null); return;
+    }
+    default: return;
+  }
+  render();
+}
+
+document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-tab]');
+  if (tb) { V.tab = tb.dataset.tab; V.lista = null; if (V.nota) acao('voltarN', {}); V.nota = null; render(); scrollTo(0, 0); return; }
+  if (e.target === $('#ov')) { fechar(); return; }
+  const el = e.target.closest('[data-act]');
+  if (el) acao(el.dataset.act, el.dataset);
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset.in, v = e.target.value;
+  if (k === 'ft') F.t = v;
+  if (k === 'fd' && v) { F.when = 'd'; F.d = v; F.t = $('#ft').value; desenharT(); }
+  const n = S.notes.find(x => x.id === V.nota);
+  if (n && (k === 'nt' || k === 'nb')) { n[k === 'nt' ? 'title' : 'body'] = v; n.upd = Date.now(); salvar(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'icsFile' && e.target.files[0]) { importarICS(e.target.files[0]); e.target.value = ''; }
+  if (e.target.id === 'jsonFile' && e.target.files[0]) {
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const n = JSON.parse(String(r.result));
+        if (!n || !Array.isArray(n.tasks) || !Array.isArray(n.lists)) throw 0;
+        n.notes = n.notes || []; n.ev = n.ev || [];
+        S = migrar(n); aplicarTema(); salvar(); fechar(); render(); toast('Dados carregados do iCloud');
+      } catch (err) { toast('Esse arquivo não é um backup do Nexus Lite'); }
+    };
+    r.readAsText(e.target.files[0]); e.target.value = '';
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target.dataset.form;
+  if (f === 'tarefa') {
+    const t = $('#ft').value.trim(); if (!t) return;
+    if (F.id) { const x = S.tasks.find(y => y.id === F.id); Object.assign(x, {t, urg: F.urg, when: F.when, d: F.d});
+      if (!x.pai) { x.qtd = F.qtd; x.feitas = Math.min(x.feitas || 0, F.qtd); x.done = x.feitas >= F.qtd; } }
+    else S.tasks.push({id: uid(), t, urg: F.urg, when: F.when, d: F.d, qtd: F.qtd, feitas: 0, done: false});
+    salvar(); fechar(); toast(F.id ? 'Tarefa atualizada' : 'Tarefa anotada');
+  } else if (f === 'evento') {
+    const t = $('#et').value.trim(), d = $('#ed').value; if (!t || !d) return;
+    const h = $('#eh').value;
+    if (F.id) Object.assign(S.ev.find(x => x.id === F.id), {t, d, h}); else S.ev.push({id: uid(), t, d, h});
+    V.cal.sel = d; salvar(); fechar(); toast('Evento salvo');
+  } else if (f === 'lista') {
+    const n = $('#ln').value.trim(); if (!n) return;
+    const l = S.lists.find(x => x.id === F.id);
+    if (l) l.name = n; else { const nl = {id: uid(), name: n, items: []}; S.lists.push(nl); V.lista = nl.id; }
+    salvar(); fechar();
+  } else if (f === 'item') {
+    const inp = $('#novoI'), t = inp.value.trim(); if (!t || !L()) return;
+    L().items.push({id: uid(), t, done: false}); salvar(); render(); $('#novoI').focus(); return;
+  }
+  render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ov').hidden) fechar(); });
+
+function aplicarTema() {
+  document.documentElement.dataset.mode = S.theme || 'auto';
+  const dark = S.theme === 'dark' || (S.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#1c1b19' : '#ECE7DD';
+}
+function render() {
+  $('#main').innerHTML = ({inicio: vInicio, tarefas: vTarefas, listas: vListas, notas: vNotas, cal: vCal})[V.tab]();
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === V.tab));
+  $('#fab').style.display = V.nota ? 'none' : '';
+  status();
+}
+// Vira o dia sozinho: "amanhã" vira "hoje" à meia-noite
+let diaAtual = hoje();
+setInterval(() => { if (hoje() !== diaAtual) { diaAtual = hoje(); V.cal.sel = diaAtual; render(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && hoje() !== diaAtual) { diaAtual = hoje(); render(); } });
+aplicarTema();
+render();
+// Porteiro: guarda uma cópia do app no celular para abrir sem internet
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+</script>
+</body>
+</html>
