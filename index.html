@@ -57,6 +57,8 @@ button.perigo{color:var(--urg);border-color:rgba(163,48,42,.35)}
 input,textarea,select{width:100%;border:1px solid var(--borda-esc);border-radius:14px;padding:11px 14px;background:var(--campo);font-size:16px}
 input:focus,textarea:focus{outline:none;border-color:var(--acc)}
 textarea{resize:none}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;line-height:24px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
 .glass,.card,.top .marca,.nav,.sheet{-webkit-backdrop-filter:blur(24px) saturate(1.1);backdrop-filter:blur(24px) saturate(1.1)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;max-width:640px;margin:0 auto}
 .marca{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 12px;border-radius:18px;background:linear-gradient(160deg,#2e2e2e,#141414);color:#F6F4EE;border:none;box-shadow:var(--sombra);flex:1;max-width:max-content;margin-right:auto}
@@ -560,7 +562,8 @@ function desenharT() {
     <label>Quando</label>
     <div class="chips">${ch.map(([k, n]) => `<button type="button" class="chip ${op === k ? 'on' : ''}" data-act="quando" data-v="${k}">${n}</button>`).join('')}</div>
     <label for="fd">Ou escolha um dia (opcional)</label>
-    <input type="date" id="fd" data-in="fd" value="${F.when === 'd' && op === 'x' ? F.d : ''}">
+    <input type="date" id="fd" data-in="fd" value="${F.when === 'd' ? F.d : ''}">
+    <p class="muted" style="margin:6px 2px 0">${F.when === 'd' ? 'Fica para: <b>' + esc(fdia(F.d)) + '</b>' : F.when === 'w' ? 'Fica para a semana de ' + esc(fcurto(F.d)) + ', sem dia certo' : 'Sem data'}</p>
     ${F.pai ? '' : `<label>Quantas vezes</label>
     <div class="qtd"><button type="button" data-act="qtd" data-v="-1" aria-label="Menos">−</button><b>${F.qtd}</b><button type="button" data-act="qtd" data-v="1" aria-label="Mais">+</button>
       <span class="muted">${F.qtd > 1 ? 'você marca uma de cada vez' : 'uma vez só'}</span></div>`}
@@ -749,11 +752,12 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const k = e.target.dataset.in, v = e.target.value;
   if (k === 'ft') F.t = v;
-  if (k === 'fd' && v) { F.when = 'd'; F.d = v; F.t = $('#ft').value; desenharT(); }
+  if (k === 'fd' && v && v !== F.d) { F.when = 'd'; F.d = v; F.t = $('#ft').value; desenharT(); }
   const n = S.notes.find(x => x.id === V.nota);
   if (n && (k === 'nt' || k === 'nb')) { n[k === 'nt' ? 'title' : 'body'] = v; n.upd = Date.now(); salvar(); }
 });
 document.addEventListener('change', e => {
+  if (e.target.id === 'fd' && e.target.value && (F.when !== 'd' || e.target.value !== F.d)) { F.when = 'd'; F.d = e.target.value; F.t = $('#ft').value; desenharT(); return; }
   if (e.target.id === 'icsFile' && e.target.files[0]) { importarICS(e.target.files[0]); e.target.value = ''; }
   if (e.target.id === 'jsonFile' && e.target.files[0]) {
     const r = new FileReader();

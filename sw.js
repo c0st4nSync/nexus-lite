@@ -1,6 +1,6 @@
 // Nexus Lite — "porteiro" que guarda o app no celular para abrir sem internet.
 // Ao mudar o app, troque a versão abaixo (v1 -> v2) para o celular baixar a nova.
-const VERSAO = 'nexus-lite-v1';
+const VERSAO = 'nexus-lite-v2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icone-180.png', './icone-512.png'];
 
 self.addEventListener('install', e => {
